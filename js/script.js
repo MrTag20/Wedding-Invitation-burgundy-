@@ -205,7 +205,17 @@
     if (!stage || !tapOverlay || !video) return;
 
     let hasStarted = false;
+    let hasRevealedText = false;
     let hasCompleted = false;
+
+    function revealHeroText() {
+      if (hasRevealedText) return;
+      hasRevealedText = true;
+      if (invitationOverlay) {
+        invitationOverlay.classList.add('is-visible');
+        invitationOverlay.setAttribute('aria-hidden', 'false');
+      }
+    }
 
     function finishOpening() {
       if (hasCompleted) return;
@@ -215,10 +225,7 @@
       stage.classList.remove('is-playing');
       stage.classList.add('is-opened');
 
-      if (invitationOverlay) {
-        invitationOverlay.classList.add('is-visible');
-        invitationOverlay.setAttribute('aria-hidden', 'false');
-      }
+      revealHeroText();
 
       document.body.classList.remove('is-locked');
       if (remainingSections) {
@@ -232,6 +239,17 @@
       setupScrollObservers();
       startPetals();
     }
+
+    video.addEventListener('timeupdate', () => {
+      if (
+        hasStarted &&
+        !hasRevealedText &&
+        video.duration &&
+        video.currentTime >= video.duration - 0.55
+      ) {
+        revealHeroText();
+      }
+    });
 
     tapOverlay.addEventListener('click', () => {
       if (hasStarted) return;

@@ -300,7 +300,8 @@
       isRevealed = true;
       stage.classList.add('is-revealed');
       if (revealedCard) revealedCard.setAttribute('aria-hidden', 'false');
-      burstPetals(20);
+      triggerCelebrationBurst();
+      burstPetals(24);
     }
 
     function resetTasselPosition() {
@@ -356,6 +357,38 @@
         reveal();
       }
     });
+  }
+
+  function triggerCelebrationBurst() {
+    if (REDUCED_MOTION) return;
+    const layer = document.getElementById('celebration-layer');
+    if (!layer) return;
+
+    const colors = ['#D4AF70', '#F3DCA6', '#5B101C', '#E8B4BC', '#F8F0DF'];
+    const count = IS_MOBILE ? 28 : 40;
+
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('span');
+      const isStar = i % 3 === 0;
+      p.className = `celebration-particle ${isStar ? 'celebration-particle--star' : 'celebration-particle--ribbon'}`;
+
+      const angle = (Math.PI * 2 * i) / count + randomBetween(-0.2, 0.2);
+      const distance = randomBetween(75, 195);
+      const bx = Math.cos(angle) * distance;
+      const by = Math.sin(angle) * distance - randomBetween(10, 40);
+      const size = isStar ? randomBetween(5, 9) : randomBetween(6, 11);
+
+      p.style.width = `${size}px`;
+      p.style.height = isStar ? `${size}px` : `${Math.round(size * 0.55)}px`;
+      p.style.backgroundColor = colors[i % colors.length];
+      p.style.setProperty('--bx', `${bx.toFixed(1)}px`);
+      p.style.setProperty('--by', `${by.toFixed(1)}px`);
+      p.style.setProperty('--brot', `${randomBetween(-320, 320).toFixed(0)}deg`);
+      p.style.setProperty('--burst-duration', `${randomBetween(0.95, 1.55).toFixed(2)}s`);
+
+      layer.appendChild(p);
+      p.addEventListener('animationend', () => p.remove(), { once: true });
+    }
   }
 
   function startCountdown(isoDate) {

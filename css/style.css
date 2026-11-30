@@ -51,8 +51,9 @@ body.is-locked {
   display: none !important;
 }
 
-.is-locked-hidden {
-  display: none;
+.is-locked-hidden,
+.remaining-sections.is-locked-hidden {
+  display: none !important;
 }
 
 /* ==========================================================================
@@ -210,6 +211,7 @@ body.is-locked {
 
 .opening-section {
   width: 100%;
+  min-height: 100svh;
   display: flex;
   justify-content: center;
   background-color: var(--deep-wine);
@@ -221,7 +223,8 @@ body.is-locked {
 .envelope-stage {
   position: relative;
   width: var(--card-width);
-  aspect-ratio: 9 / 16;
+  height: 100svh;
+  min-height: 100svh;
   overflow: hidden;
   container-type: inline-size;
   background-color: var(--deep-wine);
@@ -654,14 +657,70 @@ body.is-locked {
 
 .revealed-date-card {
   width: 100%;
+  position: relative;
+  z-index: 2;
   opacity: 0;
-  transform: scale(0.96);
-  transition: opacity 0.6s ease 0.12s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  transform: scale(0.86);
 }
 
 .tassel-stage.is-revealed .revealed-date-card {
-  opacity: 1;
-  transform: scale(1);
+  animation: celebrationPop 0.85s cubic-bezier(0.22, 1.28, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes celebrationPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) translateY(14px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Celebration Sparkle & Confetti Burst Layer */
+.celebration-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.celebration-particle {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: celebrationBurst var(--burst-duration, 1.25s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.celebration-particle--star {
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(212, 175, 112, 0.9);
+}
+
+.celebration-particle--ribbon {
+  border-radius: 2px;
+}
+
+@keyframes celebrationBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(0.4) rotate(0deg);
+  }
+  70% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, 0px)), 0) scale(1.05) rotate(var(--brot, 260deg));
+  }
 }
 
 .revealed-weekday {

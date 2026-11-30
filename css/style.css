@@ -1,0 +1,1209 @@
+/* ==========================================================================
+   BURGUNDY FLORAL LUXURY — WEDDING INVITATION STYLESHEET
+   ========================================================================== */
+
+:root {
+  --burgundy: #5B101C;
+  --deep-wine: #3D0912;
+  --champagne-gold: #D4AF70;
+  --champagne-light: #E9CE99;
+  --ivory: #F8F0DF;
+  --warm-beige: #E9DDC9;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: 'Great Vibes', cursive;
+
+  /* Shared exact 9:16 card size for Hero AND every subsequent section */
+  --card-width: min(100vw, calc(100svh * 9 / 16));
+  --section-bg-image: none;
+  --closing-bg-image: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--deep-wine);
+  color: var(--deep-wine);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.is-locked-hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   FALLING FLOWER PETALS (BEHIND TEXT & CONTROLS, GPU-ONLY TRANSFORM)
+   ========================================================================== */
+
+.petals-container {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--card-width);
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -36px;
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation: petalFall var(--fall-duration, 9s) linear forwards;
+}
+
+.petal-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 70% 30% 65% 35% / 60% 40% 60% 40%;
+  animation: petalSway var(--sway-duration, 3.6s) ease-in-out infinite alternate;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--petal-opacity, 0.7);
+  }
+  90% {
+    opacity: var(--petal-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 40px), 110vh, 0) rotate(var(--spin-deg, 320deg));
+    opacity: 0;
+  }
+}
+
+@keyframes petalSway {
+  0% {
+    transform: translate3d(-10px, 0, 0) rotate(-16deg);
+  }
+  100% {
+    transform: translate3d(12px, 0, 0) rotate(20deg);
+  }
+}
+
+/* ==========================================================================
+   FLOATING MUSIC BUTTON
+   ========================================================================== */
+
+.music-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 18px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--champagne-gold);
+  border-radius: 999px;
+  background: rgba(61, 9, 18, 0.94);
+  color: var(--ivory);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.music-toggle:hover {
+  transform: translateY(-2px);
+  background: var(--burgundy);
+}
+
+.music-toggle[aria-pressed="true"] .music-icon--play {
+  display: none;
+}
+
+.music-toggle[aria-pressed="false"] .music-icon--pause,
+.music-toggle[aria-pressed="false"] .music-waves {
+  display: none;
+}
+
+.music-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--champagne-gold);
+}
+
+.music-waves {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.music-waves i {
+  display: block;
+  width: 2.5px;
+  height: 6px;
+  background-color: var(--champagne-gold);
+  border-radius: 2px;
+  animation: musicBar 0.9s ease-in-out infinite alternate;
+}
+
+.music-waves i:nth-child(2) {
+  animation-delay: 0.2s;
+  height: 12px;
+}
+
+.music-waves i:nth-child(3) {
+  animation-delay: 0.4s;
+  height: 8px;
+}
+
+@keyframes musicBar {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   MAIN INVITATION SHELL (ZERO GAP SEAMLESS VERTICAL STACK)
+   ========================================================================== */
+
+.invitation-shell {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* ==========================================================================
+   SECTION 1: BURGUNDY ENVELOPE & OPENING EXPERIENCE
+   ========================================================================== */
+
+.opening-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: var(--deep-wine);
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.envelope-stage {
+  position: relative;
+  width: var(--card-width);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: var(--deep-wine);
+  transform: translateZ(0);
+}
+
+.stage-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform: translateZ(0);
+}
+
+.stage-media--final {
+  z-index: 1;
+  opacity: 0;
+}
+
+.stage-media--video {
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.stage-media--first {
+  z-index: 3;
+  transition: opacity 0.2s ease;
+}
+
+.envelope-stage.is-playing .stage-media--first {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-stage.is-playing .stage-media--video,
+.envelope-stage.is-playing .stage-media--final {
+  opacity: 1;
+}
+
+.envelope-stage.is-opened .stage-media--first {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope-stage.is-opened .stage-media--final,
+.envelope-stage.is-opened .stage-media--video {
+  opacity: 1;
+}
+
+/* Tap-to-Open Overlay */
+.tap-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  border: none;
+  background: rgba(61, 9, 18, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 16%;
+  gap: 14px;
+  cursor: pointer;
+  color: var(--ivory);
+  transition: opacity 0.4s ease;
+}
+
+.tap-overlay.is-dismissed {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tap-indicator {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+}
+
+.tap-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--champagne-gold);
+  animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.tap-ring--delayed {
+  animation-delay: 0.7s;
+}
+
+.tap-hand {
+  width: 40px;
+  height: 40px;
+  animation: tapBob 1.5s ease-in-out infinite;
+}
+
+.tap-label {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--ivory);
+  padding: 9px 22px;
+  border: 1px solid rgba(212, 175, 112, 0.75);
+  border-radius: 999px;
+  background: rgba(61, 9, 18, 0.82);
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes tapBob {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(5px) scale(0.94);
+  }
+}
+
+/* ==========================================================================
+   SECTION 1 OVERLAY CONTENT (SAFE ARCH ZONE ABOVE COUPLE ILLUSTRATION)
+   ========================================================================== */
+
+.invitation-overlay {
+  position: absolute;
+  top: 15.8%;
+  bottom: 42.5%;
+  left: 13%;
+  right: 13%;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  pointer-events: none;
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.invitation-overlay.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.islamic-ornament {
+  margin-bottom: clamp(3px, 1cqw, 8px);
+}
+
+.islamic-ornament svg {
+  width: clamp(96px, 32cqw, 152px);
+  height: auto;
+  display: block;
+  margin: 0 auto 2px;
+}
+
+.bismillah-arabic {
+  font-size: clamp(0.66rem, 3.2cqw, 0.9rem);
+  color: var(--burgundy);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.bismillah-english {
+  font-size: clamp(0.46rem, 1.85cqw, 0.6rem);
+  color: var(--deep-wine);
+  opacity: 0.82;
+  letter-spacing: 0.03em;
+  margin-top: 1px;
+  max-width: 92%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.together-text {
+  font-family: var(--font-script);
+  font-size: clamp(0.95rem, 4.8cqw, 1.38rem);
+  color: var(--burgundy);
+  margin-top: clamp(2px, 0.8cqw, 6px);
+}
+
+.couple-block {
+  margin: clamp(2px, 1cqw, 7px) 0;
+}
+
+.person-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 6.2cqw, 1.95rem);
+  font-weight: 700;
+  color: var(--burgundy);
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.parents-name {
+  font-family: var(--font-body);
+  font-size: clamp(0.5rem, 2.15cqw, 0.68rem);
+  font-weight: 500;
+  color: var(--deep-wine);
+  opacity: 0.88;
+  margin-top: 2px;
+}
+
+.ampersand {
+  font-family: var(--font-script);
+  font-size: clamp(1.1rem, 5cqw, 1.65rem);
+  color: var(--champagne-gold);
+  line-height: 1;
+  margin: 1px 0;
+}
+
+.invitation-message {
+  font-family: var(--font-body);
+  font-size: clamp(0.5rem, 2.15cqw, 0.68rem);
+  color: var(--deep-wine);
+  max-width: 94%;
+  line-height: 1.38;
+  margin-top: clamp(2px, 0.9cqw, 6px);
+}
+
+.wedding-date-pill {
+  margin-top: clamp(4px, 1.2cqw, 9px);
+  padding: 3px 12px;
+  border: 1px solid var(--champagne-gold);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: clamp(0.58rem, 2.4cqw, 0.8rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  background: rgba(248, 240, 223, 0.85);
+}
+
+.scroll-cue {
+  margin-top: clamp(4px, 1.4cqw, 10px);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+  color: var(--burgundy);
+  font-size: clamp(0.48rem, 1.7cqw, 0.56rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  opacity: 0.85;
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+/* ==========================================================================
+   SECTIONS 2 TO 7: SEPARATE SEAMLESS PER-SECTION BACKGROUNDS (SAME 9:16 SIZE)
+   ========================================================================== */
+
+.remaining-sections {
+  width: var(--card-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+}
+
+.card-section {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  container-type: inline-size;
+  background-color: var(--ivory);
+  background-image: var(--section-bg-image);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Keep all content strictly inside the central free beige area */
+  padding: 17% 14.5%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.closing-section {
+  background-image: var(--closing-bg-image);
+}
+
+.section-inner {
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-section.in-view .section-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.section-header {
+  margin-bottom: clamp(10px, 3.6cqw, 22px);
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-script);
+  font-size: clamp(1.1rem, 4.8cqw, 1.55rem);
+  color: var(--burgundy);
+  line-height: 1.15;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 5.4cqw, 2rem);
+  font-weight: 700;
+  color: var(--burgundy);
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: clamp(5px, 1.8cqw, 10px);
+}
+
+.ornament-divider span {
+  display: block;
+  width: clamp(34px, 11cqw, 52px);
+  height: 1px;
+  background-color: var(--champagne-gold);
+}
+
+.ornament-divider i {
+  font-style: normal;
+  font-size: 0.6rem;
+  color: var(--burgundy);
+}
+
+/* Flat / No-Glass Panels for Sections 2, 4, 5, 6, 7 (printed directly on beige) */
+.luxury-panel {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: clamp(6px, 2.2cqw, 14px) 0;
+  box-shadow: none;
+}
+
+/* Shared Luxury Buttons */
+.btn-luxury {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: clamp(8px, 2.4cqw, 12px) clamp(14px, 4.2cqw, 22px);
+  border-radius: 999px;
+  border: 1.5px solid var(--champagne-gold);
+  background-color: var(--burgundy);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: clamp(0.65rem, 2.3cqw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-luxury:hover {
+  background-color: var(--deep-wine);
+  transform: translateY(-2px);
+}
+
+.btn-luxury--outline {
+  background-color: transparent;
+  color: var(--burgundy);
+  border-color: var(--burgundy);
+}
+
+.btn-luxury--outline:hover {
+  background-color: rgba(91, 16, 28, 0.08);
+}
+
+/* ==========================================================================
+   SECTION 2: SAVE THE DATE — PULL TO REVEAL TASSEL (NO GLASSMORPHISM)
+   ========================================================================== */
+
+.tassel-stage {
+  position: relative;
+  min-height: clamp(230px, 66cqw, 330px);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 4cqw, 24px) clamp(8px, 2.5cqw, 14px);
+}
+
+.revealed-date-card {
+  width: 100%;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.6s ease 0.12s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.tassel-stage.is-revealed .revealed-date-card {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.revealed-weekday {
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 5.2cqw, 1.7rem);
+  color: var(--burgundy);
+}
+
+.revealed-date {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 5.4cqw, 1.9rem);
+  font-weight: 700;
+  color: var(--deep-wine);
+  margin: 2px 0;
+}
+
+.revealed-time {
+  font-size: clamp(0.68rem, 2.5cqw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: clamp(10px, 3.6cqw, 18px);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(5px, 1.8cqw, 8px);
+  margin-bottom: clamp(12px, 4cqw, 20px);
+}
+
+.countdown-item {
+  background: var(--burgundy);
+  color: var(--ivory);
+  border: 1px solid var(--champagne-gold);
+  border-radius: 8px;
+  padding: clamp(6px, 2cqw, 10px) 2px;
+}
+
+.countdown-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 4.2cqw, 1.35rem);
+  font-weight: 700;
+  color: var(--champagne-light);
+  line-height: 1.1;
+}
+
+.countdown-label {
+  display: block;
+  font-size: clamp(0.5rem, 1.8cqw, 0.62rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 3px;
+  opacity: 0.9;
+}
+
+/* Veil Overlay */
+.tassel-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--burgundy);
+  border: 1.5px solid var(--champagne-gold);
+  border-radius: 12px;
+  color: var(--ivory);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: clamp(16px, 5.5cqw, 28px);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.tassel-stage.is-revealed .tassel-veil {
+  transform: translateY(105%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.veil-message {
+  text-align: center;
+}
+
+.pull-instruction {
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 3.2cqw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--champagne-light);
+}
+
+.pull-finger {
+  margin: 6px auto 3px;
+  color: var(--champagne-gold);
+  animation: pullNudge 1.5s ease-in-out infinite;
+}
+
+.pull-subhint {
+  font-size: clamp(0.6rem, 2.1cqw, 0.72rem);
+  letter-spacing: 0.08em;
+  color: var(--warm-beige);
+  opacity: 0.85;
+}
+
+@keyframes pullNudge {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Hanging Golden Tassel Handle */
+.tassel-handle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.tassel-handle.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.tassel-stage.is-revealed .tassel-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tassel-cord {
+  width: 4px;
+  height: 44px;
+  background: linear-gradient(90deg, #9A7332, #F3DCA6, #9A7332);
+  border-radius: 2px;
+}
+
+.tassel-svg {
+  width: clamp(52px, 16cqw, 68px);
+  height: auto;
+  margin-top: -4px;
+}
+
+/* ==========================================================================
+   SECTION 3: WEDDING FUNCTIONS (ONLY SECTION WITH GLASSMORPHISM + BURGUNDY/BEIGE GRADIENT)
+   ========================================================================== */
+
+.functions-section .function-card {
+  background: transparent;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(212, 175, 112, 0.85);
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 30px rgba(61, 9, 18, 0.24);
+  text-align: center;
+}
+
+.function-top {
+  background: rgba(91, 16, 28, 0.94);
+  padding: clamp(14px, 4.5cqw, 22px) clamp(12px, 4cqw, 20px) clamp(12px, 3.6cqw, 18px);
+  border-bottom: 1px solid rgba(212, 175, 112, 0.65);
+}
+
+.function-bottom {
+  background: rgba(233, 221, 201, 0.94);
+  padding: clamp(12px, 3.8cqw, 18px) clamp(12px, 4cqw, 20px) clamp(14px, 4.5cqw, 22px);
+}
+
+.function-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 4.6cqw, 1.5rem);
+  font-weight: 700;
+  color: var(--champagne-light);
+  margin-bottom: 4px;
+}
+
+.function-date {
+  font-size: clamp(0.75rem, 2.7cqw, 0.92rem);
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.function-time {
+  font-size: clamp(0.68rem, 2.4cqw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--champagne-light);
+  margin-top: 2px;
+}
+
+.panel-rule {
+  width: 68px;
+  height: 1px;
+  background: var(--champagne-gold);
+  margin: clamp(10px, 3.4cqw, 16px) auto;
+}
+
+.function-meta {
+  display: grid;
+  gap: clamp(5px, 1.8cqw, 8px);
+  font-size: clamp(0.68rem, 2.4cqw, 0.82rem);
+  color: var(--deep-wine);
+  padding-top: 4px;
+}
+
+.function-meta strong {
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(91, 16, 28, 0.35);
+  background: rgba(248, 240, 223, 0.88);
+  color: var(--deep-wine);
+  font-size: clamp(0.62rem, 2.1cqw, 0.74rem);
+  font-weight: 600;
+}
+
+.theme-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.function-note {
+  margin-top: clamp(8px, 2.6cqw, 12px);
+  font-size: clamp(0.64rem, 2.2cqw, 0.78rem);
+  font-style: italic;
+  color: var(--deep-wine);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   CAROUSELS (WEDDING FUNCTIONS & OUR STORY)
+   ========================================================================== */
+
+.carousel-wrapper {
+  width: 100%;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  border-radius: 14px;
+  touch-action: pan-y;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  padding: 2px;
+}
+
+/* Story Slide (No Glassmorphism — directly on beige background) */
+.story-card {
+  padding: 0;
+}
+
+.story-photo-wrap {
+  width: 78%;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto clamp(8px, 2.8cqw, 14px);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--champagne-gold);
+  background-color: var(--warm-beige);
+}
+
+.story-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.story-subtitle {
+  font-family: var(--font-script);
+  font-size: clamp(1.05rem, 4.2cqw, 1.35rem);
+  color: var(--burgundy);
+  margin-bottom: 2px;
+}
+
+.story-caption {
+  font-size: clamp(0.68rem, 2.4cqw, 0.84rem);
+  color: var(--deep-wine);
+  line-height: 1.45;
+  max-width: 92%;
+  margin: 0 auto;
+}
+
+/* Carousel Controls */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(10px, 3cqw, 16px);
+}
+
+.carousel-btn {
+  width: clamp(30px, 9cqw, 36px);
+  height: clamp(30px, 9cqw, 36px);
+  border-radius: 50%;
+  border: 1.5px solid var(--champagne-gold);
+  background: var(--burgundy);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--deep-wine);
+  transform: scale(1.06);
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--burgundy);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.carousel-dot.is-active {
+  background: var(--burgundy);
+  transform: scale(1.25);
+}
+
+/* ==========================================================================
+   SECTION 5: GRAND RECEPTION (NO GLASSMORPHISM — PRINTED ON BEIGE)
+   ========================================================================== */
+
+.reception-badge {
+  font-size: clamp(1rem, 3.6cqw, 1.3rem);
+  color: var(--champagne-gold);
+  margin-bottom: 4px;
+}
+
+.reception-date {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4.2cqw, 1.4rem);
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+.reception-time {
+  font-size: clamp(0.72rem, 2.6cqw, 0.88rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--deep-wine);
+  margin-top: 4px;
+}
+
+.reception-venue {
+  font-size: clamp(0.76rem, 2.8cqw, 0.92rem);
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+.reception-dress {
+  font-size: clamp(0.68rem, 2.4cqw, 0.82rem);
+  color: var(--deep-wine);
+  margin-top: 8px;
+}
+
+.reception-note {
+  font-size: clamp(0.66rem, 2.4cqw, 0.8rem);
+  font-style: italic;
+  color: var(--deep-wine);
+  opacity: 0.88;
+  margin-top: 8px;
+}
+
+/* ==========================================================================
+   SECTION 6: WEDDING LOCATION (NO GLASSMORPHISM — PRINTED ON BEIGE)
+   ========================================================================== */
+
+.venue-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4.2cqw, 1.38rem);
+  font-weight: 700;
+  color: var(--burgundy);
+}
+
+.venue-address {
+  font-size: clamp(0.68rem, 2.4cqw, 0.84rem);
+  color: var(--deep-wine);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.map-frame-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--champagne-gold);
+  margin: clamp(10px, 3.2cqw, 16px) 0;
+  background: var(--warm-beige);
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.copy-feedback {
+  min-height: 1.2em;
+  margin-top: 8px;
+  font-size: clamp(0.66rem, 2.2cqw, 0.78rem);
+  font-weight: 600;
+  color: var(--burgundy);
+}
+
+/* ==========================================================================
+   SECTION 7: CLOSING PAGE (NO GLASSMORPHISM — PRINTED ON BEIGE)
+   ========================================================================== */
+
+.closing-ornament svg {
+  width: clamp(90px, 28cqw, 120px);
+  height: auto;
+  margin: 0 auto clamp(8px, 3cqw, 14px);
+  display: block;
+}
+
+.closing-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4.8cqw, 1.85rem);
+  font-weight: 700;
+  color: var(--burgundy);
+  letter-spacing: 0.04em;
+  line-height: 1.28;
+}
+
+.closing-submessage {
+  font-size: clamp(0.7rem, 2.5cqw, 0.86rem);
+  color: var(--deep-wine);
+  margin-top: clamp(8px, 2.8cqw, 12px);
+  line-height: 1.55;
+}
+
+.closing-families {
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 4.8cqw, 1.65rem);
+  color: var(--burgundy);
+  margin-top: clamp(10px, 3.2cqw, 16px);
+  white-space: pre-line;
+  line-height: 1.35;
+}
+
+.whatsapp-btn {
+  margin-top: clamp(10px, 3.2cqw, 16px);
+}
+
+.stova-credits {
+  margin-top: clamp(12px, 3.8cqw, 20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.8cqw, 10px);
+}
+
+.stova-made-by {
+  font-size: clamp(0.6rem, 2.1cqw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  opacity: 0.88;
+}
+
+.stova-wa-btn {
+  padding: clamp(6px, 1.8cqw, 9px) clamp(12px, 3.4cqw, 18px);
+  font-size: clamp(0.6rem, 2.1cqw, 0.72rem);
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .petal,
+  .tap-ring,
+  .tap-hand,
+  .pull-finger,
+  .scroll-cue,
+  .music-waves i {
+    animation: none !important;
+  }
+
+  .petals-container {
+    display: none;
+  }
+}

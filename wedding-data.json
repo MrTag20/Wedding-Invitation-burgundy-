@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "pageTitle": "Aarav & Zoya — Wedding Invitation",
+    "description": "Together with their families, Aarav and Zoya invite you to celebrate their wedding."
+  },
+  "theme": {
+    "burgundy": "#5B101C",
+    "deepWine": "#3D0912",
+    "champagneGold": "#D4AF70",
+    "ivory": "#F8F0DF",
+    "warmBeige": "#E9DDC9"
+  },
+  "assets": {
+    "openingVideo": "assets/opening-video.mp4",
+    "firstFrameImage": "assets/envelope-first-frame.jpg",
+    "finalFrameImage": "assets/invitation-final-frame.jpg",
+    "sectionBackgroundImage": "assets/section-bg.jpg",
+    "backgroundImage": "assets/background.jpg",
+    "music": "assets/music/music.mp3?v=2"
+  },
+  "couple": {
+    "bismillahArabic": "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+    "bismillahEnglish": "In the name of Allah, the Most Gracious, the Most Merciful",
+    "togetherText": "Together With Their Families",
+    "groomName": "Aarav",
+    "groomParents": "Son of Mr. Tariq & Mrs. Farhana Mirza",
+    "brideName": "Zoya",
+    "brideParents": "Daughter of Mr. Imran & Mrs. Ayesha Siddiqui",
+    "invitationMessage": "Request the honour of your presence and blessings at the auspicious occasion of their Nikah ceremony.",
+    "weddingDateSummary": "14th February 2027"
+  },
+  "wedding": {
+    "dateDisplay": "14 February 2027",
+    "weekday": "Sunday",
+    "nikahTime": "11:30 AM",
+    "isoDateTime": "2027-02-14T11:30:00+05:30",
+    "calendarTitle": "Nikah of Aarav & Zoya",
+    "calendarDescription": "With immense joy, we invite you to celebrate the Nikah ceremony of Aarav & Zoya.",
+    "calendarDurationHours": 4
+  },
+  "functions": [
+    {
+      "name": "Mehndi & Sangeet",
+      "date": "12 February 2027",
+      "weekday": "Friday",
+      "time": "6:00 PM Onwards",
+      "venue": "The Courtyard Lawns, Taj Falaknuma",
+      "dressCode": "Traditional Indian Festive",
+      "themeColor": "Emerald & Champagne Gold",
+      "themeColorHex": "#2E5A44",
+      "note": "An evening of henna, music, and joyous celebration."
+    },
+    {
+      "name": "Haldi Ceremony",
+      "date": "13 February 2027",
+      "weekday": "Saturday",
+      "time": "10:30 AM",
+      "venue": "Rose Veranda, Taj Falaknuma",
+      "dressCode": "Yellow & Ivory Ethnic",
+      "themeColor": "Marigold & Warm Ivory",
+      "themeColorHex": "#D99B26",
+      "note": "Golden blessings, floral showers, and morning melodies."
+    },
+    {
+      "name": "Nikah Ceremony",
+      "date": "14 February 2027",
+      "weekday": "Sunday",
+      "time": "11:30 AM",
+      "venue": "The Royal Durbar Hall, Taj Falaknuma",
+      "dressCode": "Regal Traditional Attire",
+      "themeColor": "Burgundy & Champagne Gold",
+      "themeColorHex": "#5B101C",
+      "note": "Followed by traditional Wazwan & Royal Dawat."
+    },
+    {
+      "name": "Grand Walima Reception",
+      "date": "15 February 2027",
+      "weekday": "Monday",
+      "time": "7:30 PM Onwards",
+      "venue": "Grand Ballroom, Taj Falaknuma",
+      "dressCode": "Black Tie / Formal Indian",
+      "themeColor": "Deep Wine & Antique Gold",
+      "themeColorHex": "#3D0912",
+      "note": "An evening of candlelight, fine dining, and warm wishes."
+    }
+  ],
+  "story": [
+    {
+      "image": "assets/photos/memory-1.jpg",
+      "caption": "Quiet moments together, where every glance speaks a thousand unspoken promises.",
+      "subtitle": "Cherished Glance"
+    },
+    {
+      "image": "assets/photos/memory-2.jpg",
+      "caption": "Walking hand in hand beneath sacred skies, grateful for the path that brought us together.",
+      "subtitle": "En Kaadhal Kanavu"
+    },
+    {
+      "image": "assets/photos/memory-3.jpg",
+      "caption": "By tranquil waters with roses in hand, every step forward feels like home.",
+      "subtitle": "By the Lake"
+    },
+    {
+      "image": "assets/photos/memory-4.jpg",
+      "caption": "Timeless heritage, gentle smiles, and the warmth of a love meant to last forever.",
+      "subtitle": "Timeless Moments"
+    },
+    {
+      "image": "assets/photos/memory-5.jpg",
+      "caption": "Under golden pillars and candlelight, celebrating tradition and our shared tomorrow.",
+      "subtitle": "Golden Pillars"
+    },
+    {
+      "image": "assets/photos/memory-6.jpg",
+      "caption": "Laughter, serenity, and counting down the days until our forever begins.",
+      "subtitle": "Forever Begins"
+    }
+  ],
+  "reception": {
+    "title": "Grand Reception",
+    "subtitle": "Walima Celebration",
+    "date": "15 February 2027",
+    "weekday": "Monday",
+    "time": "7:30 PM Onwards",
+    "venue": "The Grand Ballroom, Taj Falaknuma Palace, Hyderabad",
+    "dressCode": "Formal Evening & Regal Ethnic",
+    "note": "Dinner will be served at 8:30 PM. Your gracious presence is the greatest gift we could ask for."
+  },
+  "location": {
+    "venueName": "Taj Falaknuma Palace",
+    "address": "Engine Bowli, Falaknuma, Hyderabad, Telangana 500053, India",
+    "googleMapsUrl": "https://maps.google.com/?q=Taj+Falaknuma+Palace+Hyderabad",
+    "googleMapsEmbedUrl": "https://www.google.com/maps?q=Taj+Falaknuma+Palace+Hyderabad&output=embed"
+  },
+  "closing": {
+    "headline": "WE CAN'T WAIT TO CELEBRATE WITH YOU!",
+    "subMessage": "Your prayers, love, and presence mean the world to us as we begin this blessed new chapter.",
+    "familyNames": "With Love & Warm Regards,\nThe Mirza & Siddiqui Families",
+    "whatsapp": "+919876543210",
+    "whatsappMessage": "Assalamu Alaikum! We are delighted to RSVP for Aarav & Zoya's wedding."
+  },
+  "credits": {
+    "madeByText": "Made by STOVA MEDIA",
+    "whatsapp": "+919088785701",
+    "whatsappDisplay": "+91 9088785701",
+    "whatsappMessage": "Hello STOVA MEDIA! I would like to inquire about a custom digital wedding invitation."
+  }
+}

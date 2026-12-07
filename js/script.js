@@ -77,21 +77,16 @@
     if (videoEl && assets.openingVideo) videoEl.src = assets.openingVideo;
     const sectionBg = assets.sectionBackgroundImage || assets.backgroundImage;
     if (sectionBg) {
-      document.documentElement.style.setProperty(
-        '--section-bg-image',
-        `url("../${sectionBg}")`
-      );
-      const preloadSecBg = new Image();
-      preloadSecBg.src = sectionBg;
+      document.documentElement.style.setProperty('--section-bg-image', `url("../${sectionBg}")`);
     }
     if (assets.backgroundImage) {
-      document.documentElement.style.setProperty(
-        '--closing-bg-image',
-        `url("../${assets.backgroundImage}")`
-      );
-      const preloadBg = new Image();
-      preloadBg.src = assets.backgroundImage;
+      document.documentElement.style.setProperty('--closing-bg-image', `url("../${assets.backgroundImage}")`);
     }
+    [...new Set([sectionBg, assets.backgroundImage, assets.finalFrameImage].filter(Boolean))].forEach((src) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+    });
     if (audioEl && assets.music) audioEl.src = assets.music;
 
     // Section 1: Couple & Invitation
@@ -594,7 +589,7 @@
 
     function goTo(newIndex) {
       index = (newIndex + total) % total;
-      track.style.transform = `translateX(-${index * 100}%)`;
+      track.style.transform = `translate3d(-${index * 100}%, 0, 0)`;
       dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
     }
 
@@ -761,8 +756,8 @@
     const container = document.getElementById('petals-container');
     if (!container) return;
 
-    const maxActive = IS_MOBILE ? 12 : 18;
-    const spawnMs = IS_MOBILE ? 800 : 550;
+    const maxActive = IS_MOBILE ? 10 : 15;
+    const spawnMs = IS_MOBILE ? 850 : 600;
 
     // Initial gentle scatter
     for (let i = 0; i < 6; i++) {
